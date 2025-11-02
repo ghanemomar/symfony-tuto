@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %} 
+
+{% block title %}Tout les recettes{% endblock %} 
+
+{% block body %} <p> lorem ipsum dolor sit amet, consectetur adipiscing elit.
+ Sed do eiusmod tempor incididunt ut labore et dolore mulagna aliqua. </p> 
+
+<a href="{{url('recipe.create')}}" class="btn btn-primary m-3">Créer une nouvelle recette</a>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Titre</th>    
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for recipe in recipes %}
+    <tr>
+    <td>
+        <a href="{{ url('recipe.show', {slug: recipe.slug, id: recipe.id}) }}" class="text-decoration-none">{{recipe.title}}</a>
+    </td>
+     <td>
+     <div class="d-flex gap-2 mb-3">
+     <a href="{{ url('recipe.edit', { id: recipe.id}) }}" class="btn btn-warning">Editer</a>
+        <form Action="{{ url('recipe.delete', { id: recipe.id}) }}" method="POST">
+            <input type="hidden" name="_method" value="DELETE">
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+        </form>
+     </div>
+    </td>
+    </tr>
+     {% endfor %} 
+
+  </tbody>
+</table>
+ 
+ {% endblock %}

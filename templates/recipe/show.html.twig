@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title  "recette: " ~ recipe.title   %}
+
+{% block body %}
+<h1>{{ recipe.title }}</h1>
+<p>{{ recipe.content }}</p>
+<p>Recette n°{{ recipe.id }}</p>
+<p>Cette recette a été créée le {{ recipe.createdAt|date('d/m/Y') }}</p>
+<p>Cette recette a une durée de {{ recipe.duration }} minutes.</p>
+{% endblock %}
